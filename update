@@ -1,0 +1,46 @@
+# Base Class
+class Smartphone:
+    def __init__(self, brand, model):
+        self.brand = brand
+        self.model = model
+        self._battery_level = 100  # Encapsulated attribute
+
+    def charge(self, amount):
+        self._battery_level = min(100, self._battery_level + amount)
+        print(f"{self.model} charged to {self._battery_level}%.")
+
+    def use(self, hours):
+        usage = hours * 10
+        self._battery_level = max(0, self._battery_level - usage)
+        print(f"{self.model} used for {hours} hours. Battery at {self._battery_level}%.")
+
+    def get_info(self):
+        return f"{self.brand} {self.model} - Battery: {self._battery_level}%"
+
+# Subclass for Android Phones
+class AndroidPhone(Smartphone):
+    def __init__(self, brand, model, play_store_version):
+        super().__init__(brand, model)
+        self.play_store_version = play_store_version
+
+    def get_info(self):
+        return f"[Android] {super().get_info()} - Play Store: {self.play_store_version}"
+
+# Subclass for iPhones
+class iPhone(Smartphone):
+    def __init__(self, brand, model, ios_version):
+        super().__init__(brand, model)
+        self.ios_version = ios_version
+
+    def get_info(self):
+        return f"[iOS] {super().get_info()} - iOS Version: {self.ios_version}"
+
+# Using the classes
+android = AndroidPhone("Samsung", "Galaxy S25", "v36.2")
+iphone = iPhone("Apple", "iPhone 16", "iOS 19")
+
+# Demonstrating polymorphism
+for phone in (android, iphone):
+    print(phone.get_info())
+    phone.use(3)
+    phone.charge(20)
